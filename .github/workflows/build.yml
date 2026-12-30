@@ -71,9 +71,12 @@ jobs:
             ~/.buildozer
             ~/.cache/pip
           key: buildozer-v7-${{ runner.os }}-${{ hashFiles('buildozer.spec') }}
+
       - name: Preinstall stable build-tools
         run: |
-            echo "y" | $ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager "build-tools;37.0.0"
+          export ANDROID_HOME=$HOME/.buildozer/android/platform/android-sdk
+          yes | $ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager "build-tools;37.0.0"
+
       - name: Build APK
         run: |
           buildozer android debug
